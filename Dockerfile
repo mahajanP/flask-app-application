@@ -1,24 +1,20 @@
-# Base image (OS)
+# created by prakash flask app 
 
-FROM python:3.14-slim
+FROM python:3.14
 
-# Working directory
+WORKDIR  /app
 
-WORKDIR /app
-
-# Copy src code to container
+#first (.) is sourse and second (.) is destination
 
 COPY . .
 
-# Run the build commands
-
-RUN pip install -r requirements.txt
-
-# expose port 80
+RUN pip install -r requirements.txt #installing dependencies
 
 EXPOSE 80
 
-# serve the app / run the app (keep it running)
-
 CMD ["python","run.py"]
+
+
+
+ 
 
